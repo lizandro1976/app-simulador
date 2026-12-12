@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#083f3e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<title>App Simulador</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#163835;font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:700px;margin:auto;padding:0 14px calc(26px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(120deg,#083f3e,#07584b);padding:calc(18px + env(safe-area-inset-top)) 20px 23px;color:white;margin:0 -14px;border-radius:0 0 25px 25px}
+h1,h2,p{margin:0}h1{font-size:19px;display:flex;align-items:center;gap:10px;margin-bottom:22px}h2{font-size:17px;margin-bottom:10px}img{width:35px}
+input,button{font:inherit;color:inherit;border:0;background:none;min-width:0;font-size:16px}input{width:100%;font-weight:650}button{cursor:pointer;touch-action:manipulation}
+#balance{font-size:28px;color:white;border-bottom:1px solid #80b6ac;padding:6px 0;margin-bottom:15px}#balance::placeholder{color:#b7d5cd;font-size:20px}
+#goal{color:#8af2c6;font-size:21px;display:block;margin-top:4px}
+section{background:white;border:1px solid #dceae7;padding:16px;border-radius:19px;margin-top:12px;box-shadow:0 3px 9px #113f3705}
+.row,.controls,.pair{display:flex;align-items:center;justify-content:space-between;gap:5px}
+.controls{background:#f2f7f6;border-radius:12px;gap:0}
+.controls input{width:94px;text-align:center;padding:0}
+.controls button{width:40px;height:42px;font-size:22px;color:#00755b;font-weight:600}
+.controls button:active{background:#bdecdc;border-radius:12px}
+input[type=range]{margin:0 0 7px;height:30px;accent-color:#009976;cursor:pointer}
+input[type=checkbox]{width:23px;height:23px;accent-color:#08775c}
+small,details,footer{font-size:13px;color:#496761;line-height:1.5}
+#status{font-weight:700;margin-bottom:7px}#margin{font-size:14px;margin-top:6px}
+canvas{width:100%;height:210px;display:block;touch-action:pan-y}
+.pair{flex-wrap:wrap;font-weight:650;font-size:13px}
+.blue{color:#3156c9}.green{color:#00785c}
+#read{padding:11px;background:#f2f7f6;border-radius:12px;line-height:1.65;font-size:14px}
+#read b{overflow-wrap:anywhere;text-align:right}
+details,footer{margin:16px 4px}summary{font-weight:700;cursor:pointer}p{margin-top:8px}
+[hidden]{display:none!important}
+@media(max-width:380px){section{padding:11px}.row label{font-size:13px}.controls button{width:34px}.controls input{width:84px}}
+</style>
+<main>
+<header><h1><img src="icon.png" alt="">App Simulador</h1>
+<label for="balance">Saldo inicial (R$)</label>
+<input id="balance" inputmode="decimal" placeholder="Digite seu saldo" autocomplete="off">
+<div>Retirada para manter o poder de compra</div>
+<strong id="goal">—</strong><div id="margin"></div></header>
+<section><h2>Simular retiradas</h2><div id="fields"></div>
+<label class="row">Reajustar a retirada pela inflação todo ano<input type="checkbox" id="adjust" checked></label>
+<small id="error" role="alert"></small></section>
+<section id="results" hidden>
+<div id="status"></div>
+<div class="pair blue"><span>Saldo nominal</span><b id="nom"></b></div>
+<div class="pair green"><span>Em reais de hoje</span><b id="real"></b></div>
+<canvas aria-label="Evolução do saldo nominal e em reais de hoje"></canvas>
+<small>Toque ou deslize no gráfico para consultar cada mês.</small>
+<div id="read"></div>
+<input type="range" aria-label="Mês consultado" id="month" min="0">
+</section>
+<details><summary>Como funciona a simulação?</summary><p>O saldo rende antes da retirada mensal. O primeiro reajuste anual ocorre no mês 13. O valor em reais de hoje desconta a inflação acumulada.</p><p>A meta é a maior retirada inicial que mantém o poder de compra ao final do prazo, com as taxas informadas constantes. É uma estimativa. Os valores ficam armazenados neste navegador e podem ser apagados ao limpar os dados do site.</p></details>
+<footer><span id="local">Dados salvos neste dispositivo</span> · <span id="offline">Modo local</span></footer>
+</main>
+<script src="calc.js"></script><script src="ui.js"></script>
+</html>
